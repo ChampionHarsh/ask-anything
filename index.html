@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Anything!</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #74ebd5, #ACB6E5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-top: 30px;
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin: 20px 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #74ebd5;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ACB6E5;
+            color: white;
+        }
+
+        .question-list {
+            margin-top: 20px;
+        }
+
+        .question {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .question p {
+            margin: 0;
+        }
+
+        .answer-btn {
+            margin-top: 10px;
+            background: #ff9a9e;
+        }
+
+        .answer-btn:hover {
+            background: #fad0c4;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Ask Anything!</h1>
+    <div class="container">
+        <input type="text" id="name" placeholder="Your Name">
+        <textarea id="question" rows="3" placeholder="Type your question here..."></textarea>
+        <button onclick="addQuestion()">Submit Question</button>
+
+        <div class="question-list" id="question-list">
+            <!-- Questions will appear here -->
+        </div>
+    </div>
+
+    <<script>
+    function addQuestion() {
+        const name = document.getElementById('name').value.trim();
+        const questionText = document.getElementById('question').value.trim();
+
+        if(questionText === '') {
+            alert('Please enter a question');
+            return;
+        }
+
+        const questionList = document.getElementById('question-list');
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question';
+
+        const questionContent = document.createElement('p');
+        questionContent.innerHTML = `<strong>${name || 'Anonymous'} asks:</strong> ${questionText}`;
+
+        // Automatic answer logic
+        const answerPara = document.createElement('p');
+        answerPara.style.marginTop = '5px';
+        answerPara.innerHTML = `<strong>Answer:</strong> ${generateAnswer(questionText)}`;
+
+        questionDiv.appendChild(questionContent);
+        questionDiv.appendChild(answerPara);
+        questionList.appendChild(questionDiv);
+
+        document.getElementById('name').value = '';
+        document.getElementById('question').value = '';
+    }
+
+    // Example auto-answer function
+    function generateAnswer(question) {
+        question = question.toLowerCase();
+        if(question.includes('time')) return 'It is always a good time to code!';
+        if(question.includes('weather')) return 'I hope it is sunny where you are!';
+        if(question.includes('name')) return 'I am your friendly website assistant!';
+        return 'Sorry, I am not sure, but keep asking!';
+    }
+</script>
+
+            const name = document.getElementById('name').value.trim();
+            const questionText = document.getElementById('question').value.trim();
+
+            if(questionText === '') {
+                alert('Please enter a question');
+                return;
+            }
+
+            const questionList = document.getElementById('question-list');
+
+            // Create question element
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+
+            const questionContent = document.createElement('p');
+            questionContent.innerHTML = `<strong>${name || 'Anonymous'} asks:</strong> ${questionText}`;
+
+            const answerBtn = document.createElement('button');
+            answerBtn.className = 'answer-btn';
+            answerBtn.innerText = 'Answer';
+            answerBtn.onclick = function() {
+                const answer = prompt('Type your answer:');
+                if(answer) {
+                    const answerPara = document.createElement('p');
+                    answerPara.style.marginTop = '5px';
+                    answerPara.innerHTML = `<strong>Answer:</strong> ${answer}`;
+                    questionDiv.appendChild(answerPara);
+                }
+            };
+
+            questionDiv.appendChild(questionContent);
+            questionDiv.appendChild(answerBtn);
+
+            questionList.appendChild(questionDiv);
+
+            // Clear inputs
+            document.getElementById('name').value = '';
+            document.getElementById('question').value = '';
+        }
+    </script>
+</body>
+</html>
